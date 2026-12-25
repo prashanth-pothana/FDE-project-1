@@ -226,12 +226,8 @@ if st.button("✦ Generate Summary", use_container_width=True):
 
                     st.session_state["summary"] = response.content
 
-        except Exception:
-
-            st.error(
-                "Unable to process this video. "
-                "Please check the URL or try another video."
-            )
+                except Exception as e:
+                    st.error(f"Error: {type(e).__name__}")
 
 
 # Summary Section
