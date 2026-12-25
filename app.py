@@ -225,9 +225,9 @@ if st.button("✦ Generate Summary", use_container_width=True):
                     response = groq.invoke(prompt)
 
                     st.session_state["summary"] = response.content
-
-                except Exception as e:
-                    st.error(f"Error: {type(e).__name__}")
+        
+        except Exception as e:
+            st.error(f"Error: {type(e).__name__}")
 
 
 # Summary Section
