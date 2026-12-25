@@ -191,12 +191,18 @@ if st.button("✦ Generate Summary", use_container_width=True):
 
             with st.spinner("Analyzing your video. Please wait..."):
 
-                loader = YoutubeLoader.from_youtube_url(
-                    video_url,
-                    add_video_info=False
-                )
+                import requests
+                from types import SimpleNamespace
 
-                docs = loader.load()
+                result = requests.get(
+                    "https://api.supadata.ai/v1/transcript",
+                    headers={"x-api-key": st.secrets["SUPADATA_API_KEY"]},
+                    params={"url": video_url, "text": "true", "mode": "native"},
+                    timeout=60
+                )
+                result.raise_for_status()
+                content = result.json().get("content")
+                docs = [SimpleNamespace(page_content=content)] if content else []
 
                 if not docs:
 
